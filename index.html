@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>L'Art de la Table - French Wine & Cheese</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Georgia', 'Times New Roman', serif;
+            line-height: 1.6;
+            color: #2c2c2c;
+            background: linear-gradient(135deg, #f5f3f0 0%, #e8e2d8 100%);
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #722f37 0%, #8b4513 100%);
+            color: white;
+            padding: 2rem 0;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grape" patternUnits="userSpaceOnUse" width="20" height="20"><circle cx="10" cy="10" r="2" fill="rgba(255,255,255,0.1)"/></pattern></defs><rect width="100" height="100" fill="url(%23grape)"/></svg>');
+            opacity: 0.3;
+        }
+
+        header .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        h1 {
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 0.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            font-weight: normal;
+        }
+
+        .subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            opacity: 0.9;
+            font-style: italic;
+        }
+
+        nav {
+            background: #5a252a;
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: center;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu li a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            transition: all 0.3s ease;
+            font-weight: 500;
+        }
+
+        .nav-menu li a:hover,
+        .nav-menu li a.active {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        main {
+            padding: 3rem 0;
+        }
+
+        .section {
+            margin-bottom: 4rem;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.1);
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+            animation: fadeInUp 0.8s ease forwards;
+        }
+
+        .section:nth-child(2) { animation-delay: 0.2s; }
+        .section:nth-child(3) { animation-delay: 0.4s; }
+        .section:nth-child(4) { animation-delay: 0.6s; }
+
+        @keyframes fadeInUp {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .section-header {
+            background: linear-gradient(135deg, #d4b896 0%, #c9a876 100%);
+            padding: 2rem;
+            text-align: center;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            color: #5a252a;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header p {
+            font-size: 1.1rem;
+            color: #6b4423;
+            font-style: italic;
+        }
+
+        .section-content {
+            padding: 2.5rem;
+        }
+
+        .wine-grid,
+        .cheese-grid,
+        .pairing-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .card {
+            background: #fdfcfa;
+            border-radius: 10px;
+            padding: 1.5rem;
+            border: 2px solid #e8dcc0;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #722f37, #d4b896, #722f37);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.15);
+            border-color: #c9a876;
+        }
+
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .card h3 {
+            color: #722f37;
+            margin-bottom: 1rem;
+            font-size: 1.4rem;
+        }
+
+        .card-type {
+            display: inline-block;
+            background: #722f37;
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+        }
+
+        .description {
+            color: #666;
+            line-height: 1.7;
+        }
+
+        .tasting-notes {
+            background: #f9f7f4;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            border-left: 4px solid #d4b896;
+        }
+
+        .tasting-notes strong {
+            color: #722f37;
+        }
+
+        .pairing-suggestion {
+            background: linear-gradient(135deg, #722f37, #8b4513);
+            color: white;
+            padding: 1rem;
+            border-radius: 8px;
+            margin-top: 1rem;
+            text-align: center;
+        }
+
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .tradition-text {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #555;
+        }
+
+        .tradition-text p {
+            margin-bottom: 1.5rem;
+        }
+
+        .tips-list {
+            background: #f9f7f4;
+            padding: 2rem;
+            border-radius: 10px;
+            border: 2px solid #e8dcc0;
+        }
+
+        .tips-list h4 {
+            color: #722f37;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .tips-list ul {
+            list-style: none;
+        }
+
+        .tips-list li {
+            margin-bottom: 0.8rem;
+            padding-left: 1.5rem;
+            position: relative;
+            color: #666;
+        }
+
+        .tips-list li::before {
+            content: '•';
+            color: #722f37;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        footer {
+            background: #2c1810;
+            color: white;
+            text-align: center;
+            padding: 2rem 0;
+            margin-top: 4rem;
+        }
+
+        .mobile-menu-toggle {
+            display: none;
+            background: none;
+            border: none;
+            color: white;
+            font-size: 1.5rem;
+            cursor: pointer;
+            padding: 0.5rem;
+        }
+
+        @media (max-width: 768px) {
+            h1 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+
+            .mobile-menu-toggle {
+                display: block;
+                position: absolute;
+                right: 20px;
+                top: 50%;
+                transform: translateY(-50%);
+            }
+
+            .nav-menu {
+                display: none;
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                right: 0;
+                background: #5a252a;
+                padding: 1rem;
+                box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+            }
+
+            .nav-menu.active {
+                display: flex;
+            }
+
+            .nav-menu li {
+                margin: 0.5rem 0;
+            }
+
+            .wine-grid,
+            .cheese-grid,
+            .pairing-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .section-content {
+                padding: 1.5rem;
+            }
+
+            .section-header {
+                padding: 1.5rem;
+            }
+
+            .section-header h2 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 15px;
+            }
+
+            h1 {
+                font-size: 1.8rem;
+            }
+
+            .card {
+                padding: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>L'Art de la Table</h1>
+            <p class="subtitle">French Wine & Cheese Traditions</p>
+        </div>
+    </header>
+
+    <nav>
+        <div class="container">
+            <button class="mobile-menu-toggle" onclick="toggleMobileMenu()">☰</button>
+            <ul class="nav-menu" id="navMenu">
+                <li><a href="#wines" class="nav-link active">Wines</a></li>
+                <li><a href="#cheeses" class="nav-link">Cheeses</a></li>
+                <li><a href="#pairings" class="nav-link">Pairings</a></li>
+                <li><a href="#tradition" class="nav-link">Tradition</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <main class="container">
+        <section id="wines" class="section">
+            <div class="section-header">
+                <h2>Les Vins</h2>
+                <p>A curated selection of exceptional French wines</p>
+            </div>
+            <div class="section-content">
+                <div class="wine-grid">
+                    <div class="card">
+                        <div class="card-type">Bordeaux Rouge</div>
+                        <h3>Château Margaux</h3>
+                        <p class="description">A legendary Premier Grand Cru Classé from the Margaux appellation, known for its elegance, complexity, and remarkable aging potential.</p>
+                        <div class="tasting-notes">
+                            <strong>Notes:</strong> Blackcurrant, cedar, tobacco, violet, with silky tannins and exceptional finesse.
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-type">Burgundy Blanc</div>
+                        <h3>Chablis Premier Cru</h3>
+                        <p class="description">Pure expression of Chardonnay from Kimmeridgian soil, offering mineral precision and remarkable freshness.</p>
+                        <div class="tasting-notes">
+                            <strong>Notes:</strong> Green apple, citrus zest, wet stones, oyster shell, with crisp acidity and long mineral finish.
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-type">Rhône Valley</div>
+                        <h3>Châteauneuf-du-Pape</h3>
+                        <p class="description">Bold and complex red blend from the Southern Rhône, showcasing the region's distinctive terroir and traditional winemaking.</p>
+                        <div class="tasting-notes">
+                            <strong>Notes:</strong> Dark fruits, herbs de Provence, leather, spice, with robust structure and warming finish.
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-type">Champagne</div>
+                        <h3>Dom Pérignon Vintage</h3>
+                        <p class="description">Prestigious Champagne crafted only in exceptional years, representing the pinnacle of sparkling wine artistry.</p>
+                        <div class="tasting-notes">
+                            <strong>Notes:</strong> Brioche, honey, white flowers, citrus, with fine bubbles and extraordinary length.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="cheeses" class="section">
+            <div class="section-header">
+                <h2>Les Fromages</h2>
+                <p>Artisanal French cheeses from renowned regions</p>
+            </div>
+            <div class="section-content">
+                <div class="cheese-grid">
+                    <div class="card">
+                        <div class="card-type">Soft Ripened</div>
+                        <h3>Camembert de Normandie</h3>
+                        <p class="description">Authentic Norman cheese with AOC protection, featuring a creamy interior and distinctive white bloomy rind.</p>
+                        <div class="tasting-notes">
+                            <strong>Profile:</strong> Rich, buttery, with earthy mushroom notes and a slight ammonia tang when perfectly ripe.
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-type">Hard Aged</div>
+                        <h3>Comté Extra Vieux</h3>
+                        <p class="description">Mountain cheese from the Jura region, aged 24+ months to develop complex crystalline texture and nutty flavors.</p>
+                        <div class="tasting-notes">
+                            <strong>Profile:</strong> Hazelnut, brown butter, fruity notes, with crunchy calcium lactate crystals and long finish.
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-type">Blue Veined</div>
+                        <h3>Roquefort</h3>
+                        <p class="description">King of blue cheeses, made exclusively from sheep's milk and aged in the natural caves of Roquefort-sur-Soulzon.</p>
+                        <div class="tasting-notes">
+                            <strong>Profile:</strong> Intense, salty-sweet, with sharp blue veining and creamy texture that melts on the tongue.
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <div class="card-type">Fresh</div>
+                        <h3>Crottin de Chavignol</h3>
+                        <p class="description">Small goat cheese from the Loire Valley, perfect at various stages of aging from fresh to completely dried.</p>
+                        <div class="tasting-notes">
+                            <strong>Profile:</strong> Tangy, mineral, with subtle goat milk sweetness and varying texture from creamy to firm.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="pairings" class="section">
+            <div class="section-header">
+                <h2>Accords Parfaits</h2>
+                <p>Classic wine and cheese combinations</p>
+            </div>
+            <div class="section-content">
+                <div class="pairing-grid">
+                    <div class="card">
+                        <h3>Bordeaux & Comté</h3>
+                        <p class="description">The structured tannins of aged Bordeaux complement the nutty complexity of well-aged Comté, creating a harmonious balance of power and elegance.</p>
+                        <div class="pairing-suggestion">
+                            Perfect for autumn evenings with crusty bread and walnuts
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Chablis & Crottin</h3>
+                        <p class="description">The mineral acidity of Chablis cuts through the creamy richness of goat cheese while echoing the wine's terroir-driven character.</p>
+                        <div class="pairing-suggestion">
+                            Ideal as an aperitif with fresh herbs and honey drizzle
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Champagne & Camembert</h3>
+                        <p class="description">Bubbles and acidity cleanse the palate between bites of rich, creamy Camembert, while the wine's complexity matches the cheese's depth.</p>
+                        <div class="pairing-suggestion">
+                            Celebrate special occasions with this luxurious combination
+                        </div>
+                    </div>
+                    
+                    <div class="card">
+                        <h3>Côtes du Rhône & Roquefort</h3>
+                        <p class="description">Bold, spicy red wines stand up to the intensity of blue cheese, with the wine's fruit balancing the cheese's saltiness.</p>
+                        <div class="pairing-suggestion">
+                            Serve with dark bread and dried fruits for contrast
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="tradition" class="section">
+            <div class="section-header">
+                <h2>French Table Traditions</h2>
+                <p>The art of proper wine and cheese presentation</p>
+            </div>
+            <div class="section-content">
+                <div class="about-content">
+                    <div class="tradition-text">
+                        <p>The French approach to wine and cheese is steeped in centuries of tradition, where each element is carefully considered to create the perfect harmony of flavors, textures, and aromas.</p>
+                        
+                        <p>A proper French cheese course, or "plateau de fromages," typically features 3-5 carefully selected cheeses representing different styles: a soft cheese like Camembert, a hard aged cheese such as Comté, a blue cheese like Roquefort, and perhaps a fresh goat cheese.</p>
+                        
+                        <p>The order of tasting is crucial - begin with the mildest cheese and progress to the strongest, allowing each flavor to build upon the last without overwhelming the palate.</p>
+                    </div>
+                    
+                    <div class="tips-list">
+                        <h4>Serving Guidelines</h4>
+                        <ul>
+                            <li>Remove cheeses from refrigeration 30-60 minutes before serving</li>
+                            <li>Provide separate knives for each cheese type</li>
+                            <li>Include neutral crackers or fresh baguette slices</li>
+                            <li>Add complementary accompaniments: nuts, dried fruits, honey</li>
+                            <li>Serve wines at proper temperatures: whites chilled, reds at cellar temperature</li>
+                            <li>Arrange from mildest to strongest, clockwise on the board</li>
+                            <li>Label cheeses for guests unfamiliar with French varieties</li>
+                            <li>Provide small spoons for soft cheeses and jams</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 L'Art de la Table - Celebrating French Wine & Cheese Traditions</p>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile menu toggle
+        function toggleMobileMenu() {
+            const navMenu = document.getElementById('navMenu');
+            navMenu.classList.toggle('active');
+        }
+
+        // Smooth scrolling for navigation links
+        document.addEventListener('DOMContentLoaded', function() {
+            const navLinks = document.querySelectorAll('.nav-link');
+            const sections = document.querySelectorAll('.section');
+            
+            // Add click handlers for smooth scrolling
+            navLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const targetId = this.getAttribute('href').substring(1);
+                    const targetSection = document.getElementById(targetId);
+                    
+                    if (targetSection) {
+                        const headerOffset = 100;
+                        const elementPosition = targetSection.getBoundingClientRect().top;
+                        const offsetPosition = elementPosition + window.pageYOffset - headerOffset;
+                        
+                        window.scrollTo({
+                            top: offsetPosition,
+                            behavior: 'smooth'
+                        });
+                    }
+                    
+                    // Update active state
+                    navLinks.forEach(navLink => navLink.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    // Close mobile menu if open
+                    document.getElementById('navMenu').classList.remove('active');
+                });
+            });
+            
+            // Update active nav item on scroll
+            window.addEventListener('scroll', function() {
+                let current = '';
+                sections.forEach(section => {
+                    const sectionTop = section.getBoundingClientRect().top;
+                    const sectionHeight = section.offsetHeight;
+                    if (sectionTop <= 150 && sectionTop + sectionHeight > 150) {
+                        current = section.getAttribute('id');
+                    }
+                });
+                
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if (link.getAttribute('href') === '#' + current) {
+                        link.classList.add('active');
+                    }
+                });
+            });
+            
+            // Add hover effects to cards
+            const cards = document.querySelectorAll('.card');
+            cards.forEach(card => {
+                card.addEventListener('mouseenter', function() {
+                    this.style.transform = 'translateY(-8px) scale(1.02)';
+                });
+                
+                card.addEventListener('mouseleave', function() {
+                    this.style.transform = 'translateY(0) scale(1)';
+                });
+            });
+            
+            // Parallax effect for header
+            window.addEventListener('scroll', function() {
+                const scrolled = window.pageYOffset;
+                const header = document.querySelector('header');
+                if (header) {
+                    header.style.transform = `translateY(${scrolled * 0.5}px)`;
+                }
+            });
+            
+            // Enhanced intersection observer for sections
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const sectionObserver = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                    }
+                });
+            }, observerOptions);
+            
+            sections.forEach(section => {
+                sectionObserver.observe(section);
+            });
+        });
+        
+        // Close mobile menu when clicking outside
+        document.addEventListener('click', function(event) {
+            const navMenu = document.getElementById('navMenu');
+            const menuToggle = document.querySelector('.mobile-menu-toggle');
+            
+            if (!navMenu.contains(event.target) && !menuToggle.contains(event.target)) {
+                navMenu.classList.remove('active');
+            }
+        });
+        
+        // Keyboard navigation support
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                document.getElementById('navMenu').classList.remove('active');
+            }
+        });
+    </script>
+</body>
+</html>
